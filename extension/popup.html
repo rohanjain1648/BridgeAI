@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 14px;
+        font: 14px/1.5 system-ui, sans-serif;
+        color: #283e3b;
+        background: #f3f8f7;
+      }
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 16px;
+        margin: 0 0 2px;
+        color: #27537b;
+      }
+      .sub {
+        font-size: 12px;
+        color: #6fa89f;
+        margin-bottom: 12px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        margin: 10px 0 4px;
+        color: #345a55;
+      }
+      textarea,
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        border: 1px solid #c7ded9;
+        border-radius: 10px;
+        font: inherit;
+        background: #fff;
+      }
+      textarea {
+        min-height: 64px;
+        resize: vertical;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      button {
+        flex: 1;
+        padding: 8px;
+        border: none;
+        border-radius: 10px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        background: #e3efed;
+        color: #345a55;
+      }
+      button.primary {
+        background: #2d6798;
+        color: #fff;
+      }
+      #out {
+        margin-top: 10px;
+        font-size: 13px;
+      }
+      .block {
+        padding: 8px 10px;
+        margin-bottom: 6px;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid #e3efed;
+      }
+      .label {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #6fa89f;
+      }
+      .save {
+        font-size: 11px;
+        color: #6fa89f;
+        margin-top: 6px;
+      }
+      a {
+        color: #2d6798;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7 17 17 7"/></svg>
+      Bridge AI
+    </h1>
+    <div class="sub">Decode tone & catch idioms anywhere.</div>
+
+    <p style="font-size:12px;margin:0 0 8px">
+      Tip: just <strong>highlight text on any page</strong> and click the floating
+      “Decode” button. Or paste below:
+    </p>
+
+    <textarea id="text" placeholder="Paste a confusing message…"></textarea>
+    <div class="row">
+      <button class="primary" id="btn-decode">Decode tone</button>
+      <button id="btn-idioms">Idioms</button>
+      <button id="btn-summary">TL;DR</button>
+    </div>
+
+    <div id="out"></div>
+
+    <label for="endpoint">Bridge AI app URL</label>
+    <input id="endpoint" placeholder="http://localhost:3000" />
+    <div class="save" id="save-note"></div>
+    <div class="save"><a id="open-app" href="#" target="_blank">Open the full Bridge AI app</a></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

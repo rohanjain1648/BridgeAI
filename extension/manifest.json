@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Bridge AI — Communication Copilot",
+  "version": "1.0.0",
+  "description": "Highlight any message to instantly decode its tone and catch idioms. A communication accessibility tool for neurodivergent people.",
+  "permissions": ["contextMenus", "storage"],
+  "host_permissions": ["http://localhost:3000/*", "http://127.0.0.1:3000/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Bridge AI"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
