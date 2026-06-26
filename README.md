@@ -160,10 +160,10 @@ graph TD
     API -->|"JSON"| WEB
     WEB <-->|"read / write"| LOCAL
 
-    style YOU fill:#e0eef6,stroke:#2d6798
-    style SERVER fill:#e3efed,stroke:#3d6f68
-    style GROK fill:#fff3d6,stroke:#b8860b
-    style LOCAL fill:#fde2e2,stroke:#b03a3a
+    style YOU fill:#dbeafe,stroke:#2d6798,stroke-width:1.5px,color:#0f172a
+    style SERVER fill:#d1fae5,stroke:#3d6f68,stroke-width:1.5px,color:#0f172a
+    style GROK fill:#fef3c7,stroke:#b8860b,stroke-width:1.5px,color:#0f172a
+    style LOCAL fill:#fee2e2,stroke:#b03a3a,stroke-width:1.5px,color:#0f172a
 ```
 
 **Plain-language version:** You type in the web app (or highlight text on any page with
@@ -195,10 +195,10 @@ graph TD
     R2 & R3 -.->|"reads/writes"| ST["usePrefs()<br/>(lib/store.ts)"]
     P -.-> ST
 
-    style L fill:#e0eef6
-    style P fill:#e0eef6
-    style UI fill:#e3efed
-    style ST fill:#fde2e2
+    style L fill:#dbeafe,stroke:#2d6798,stroke-width:1.5px,color:#0f172a
+    style P fill:#dbeafe,stroke:#2d6798,stroke-width:1.5px,color:#0f172a
+    style UI fill:#d1fae5,stroke:#3d6f68,stroke-width:1.5px,color:#0f172a
+    style ST fill:#fee2e2,stroke:#b03a3a,stroke-width:1.5px,color:#0f172a
 ```
 
 Every feature is a small, self-contained component. They all share **one networking
@@ -263,10 +263,10 @@ flowchart TD
     RAW --> PARSE["parseJSON()<br/>strips ``` fences,<br/>extracts first JSON block"]
     PARSE --> OUT(["clean typed object → UI"])
 
-    style DEMO fill:#fff3d6,stroke:#b8860b
-    style SEND fill:#e0eef6,stroke:#2d6798
-    style ERR fill:#fde2e2,stroke:#b03a3a
-    style OUT fill:#e3efed,stroke:#3d6f68
+    style DEMO fill:#fef3c7,stroke:#b8860b,stroke-width:1.5px,color:#0f172a
+    style SEND fill:#dbeafe,stroke:#2d6798,stroke-width:1.5px,color:#0f172a
+    style ERR fill:#fee2e2,stroke:#b03a3a,stroke-width:1.5px,color:#0f172a
+    style OUT fill:#d1fae5,stroke:#3d6f68,stroke-width:1.5px,color:#0f172a
 ```
 
 **Three things this layer guarantees:**
@@ -308,9 +308,9 @@ graph LR
     API -->|"JSON"| SW
     SW -->|"sendResponse"| PANEL
 
-    style PAGE fill:#e0eef6,stroke:#2d6798
-    style SW fill:#e3efed,stroke:#3d6f68
-    style API fill:#fff3d6,stroke:#b8860b
+    style PAGE fill:#dbeafe,stroke:#2d6798,stroke-width:1.5px,color:#0f172a
+    style SW fill:#d1fae5,stroke:#3d6f68,stroke-width:1.5px,color:#0f172a
+    style API fill:#fef3c7,stroke:#b8860b,stroke-width:1.5px,color:#0f172a
 ```
 
 **Why the service worker does the networking:** content scripts run *inside* the host
