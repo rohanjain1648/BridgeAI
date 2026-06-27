@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Check, Copy, type LucideIcon } from "lucide-react";
+import { Check, Copy, Volume2, Square, type LucideIcon } from "lucide-react";
 
 /** POST helper hook with loading + error state, shared by every feature. */
 export function useApi<T>(path: string) {
@@ -77,6 +77,52 @@ export function CopyButton({ text, className = "" }: { text: string; className?:
     >
       {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
       {copied ? "Copied" : "Copy"}
+    </button>
+  );
+}
+
+export function SpeakButton({ text }: { text: string }) {
+  const [speaking, setSpeaking] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const speakingRef = useRef(false);
+
+  useEffect(() => {
+    setMounted(true);
+    return () => {
+      if (speakingRef.current) window.speechSynthesis?.cancel();
+    };
+  }, []);
+
+  useEffect(() => {
+    speakingRef.current = speaking;
+  }, [speaking]);
+
+  if (!mounted || !("speechSynthesis" in window)) return null;
+
+  function toggle() {
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+    } else {
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.rate = 0.92;
+      utt.onend = () => setSpeaking(false);
+      utt.onerror = () => setSpeaking(false);
+      window.speechSynthesis.speak(utt);
+      setSpeaking(true);
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      className="btn-ghost text-xs"
+      onClick={toggle}
+      aria-label={speaking ? "Stop reading aloud" : "Read aloud"}
+    >
+      {speaking ? <Square className="size-3.5" /> : <Volume2 className="size-3.5" />}
+      {speaking ? "Stop" : "Read"}
     </button>
   );
 }

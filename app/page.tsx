@@ -1,22 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import {
-  ScanSearch,
-  PenLine,
-  ShieldCheck,
-  ArrowRight,
-  Check,
-  Brain,
-  MessageCircle,
-  Frown,
-  ArrowDown,
-  ArrowLeftRight,
-  type LucideIcon,
-} from "lucide-react";
+import { motion } from "framer-motion";
+import { ScanSearch, PenLine, ShieldCheck, ArrowRight, Check, Frown, ArrowDown, type LucideIcon } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Reveal } from "@/components/Reveal";
+import { Hero3D } from "@/components/Hero3D";
 
 const MODES: {
   icon: LucideIcon;
@@ -120,7 +109,7 @@ export default function Landing() {
             </motion.p>
           </div>
 
-          <BridgeMotif />
+          <Hero3D />
         </div>
       </section>
 
@@ -259,98 +248,5 @@ export default function Landing() {
         Built for Track 03 · AI That Actually Helps People · Supporting the Akhil Autism Foundation
       </footer>
     </main>
-  );
-}
-
-/* ── Animated hero motif: two minds, bridged ──────────────────────────────── */
-function BridgeMotif() {
-  const reduce = useReducedMotion();
-  return (
-    <div className="relative mx-auto aspect-square w-full max-w-md">
-      {/* glow */}
-      <div className="absolute inset-8 rounded-full bg-primary/20 blur-3xl" />
-
-      <motion.div
-        className="glass-card absolute inset-0 rounded-[2.5rem]"
-        animate={reduce ? {} : { y: [0, -10, 0] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <svg viewBox="0 0 400 400" className="h-full w-full">
-          <defs>
-            <linearGradient id="bridge" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="hsl(var(--primary))" />
-              <stop offset="100%" stopColor="hsl(var(--primary-glow))" />
-            </linearGradient>
-          </defs>
-
-          {/* connecting bridge curve */}
-          <motion.path
-            d="M 90 250 Q 200 120 310 250"
-            fill="none"
-            stroke="url(#bridge)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeDasharray="6 10"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 1.6, ease: "easeInOut" }}
-          />
-          {/* travelling pulse along the bridge */}
-          {!reduce && (
-            <motion.circle r="6" fill="hsl(var(--primary-glow))">
-              <animateMotion dur="3.5s" repeatCount="indefinite" path="M 90 250 Q 200 120 310 250" />
-            </motion.circle>
-          )}
-
-          {/* two "minds" */}
-          <Node cx={90} cy={250} Icon={Brain} delay={0.2} reduce={reduce} />
-          <Node cx={310} cy={250} Icon={MessageCircle} delay={0.4} reduce={reduce} />
-        </svg>
-
-        <div className="absolute bottom-6 left-0 right-0 flex items-center justify-center gap-2 text-muted-foreground">
-          <span className="font-display text-xs tracking-widest sm:text-sm">NEURODIVERGENT</span>
-          <ArrowLeftRight className="size-4" />
-          <span className="font-display text-xs tracking-widest sm:text-sm">NEUROTYPICAL</span>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
-function Node({
-  cx,
-  cy,
-  Icon,
-  delay,
-  reduce,
-}: {
-  cx: number;
-  cy: number;
-  Icon: LucideIcon;
-  delay: number;
-  reduce: boolean | null;
-}) {
-  return (
-    <motion.g
-      initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ delay, type: "spring", stiffness: 200, damping: 16 }}
-    >
-      <motion.circle
-        cx={cx}
-        cy={cy}
-        r="44"
-        fill="hsl(var(--card))"
-        stroke="hsl(var(--primary) / 0.4)"
-        strokeWidth="2"
-        animate={reduce ? {} : { r: [44, 48, 44] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay }}
-      />
-      <foreignObject x={cx - 18} y={cy - 18} width="36" height="36">
-        <div className="flex h-9 w-9 items-center justify-center text-primary">
-          <Icon className="size-7" strokeWidth={1.75} />
-        </div>
-      </foreignObject>
-    </motion.g>
   );
 }

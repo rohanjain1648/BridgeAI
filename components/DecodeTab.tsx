@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ScanText, MessageSquareQuote, ListChecks, Lightbulb, Square, Check } from "lucide-react";
-import { useApi, Spinner, ErrorNote, CopyButton, FeatureCard, Pill, ResultBlock } from "./ui";
+import { useApi, Spinner, ErrorNote, CopyButton, SpeakButton, FeatureCard, Pill, ResultBlock } from "./ui";
 import type { Prefs } from "@/lib/store";
 import type { Relationship } from "@/lib/prompts";
 
@@ -83,7 +83,10 @@ function ToneDecoder({ relationship }: { relationship: Relationship }) {
           <div className="rounded-2xl border border-primary/30 bg-primary/5 p-3">
             <div className="mb-1 flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-wide text-primary">Likely implied tone</span>
-              <Pill tint={ConfidenceTint(data.confidence)}>Confidence: {data.confidence}</Pill>
+              <div className="flex items-center gap-1.5">
+                <Pill tint={ConfidenceTint(data.confidence)}>Confidence: {data.confidence}</Pill>
+                <SpeakButton text={data.impliedTone} />
+              </div>
             </div>
             <p className="text-[15px]">{data.impliedTone}</p>
             <div className="mt-2">
@@ -147,7 +150,10 @@ function OverwhelmSummarizer() {
       {data && (
         <ResultBlock className="mt-4 space-y-3">
           <div className="rounded-2xl border border-border bg-secondary/50 p-3">
-            <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">TL;DR</div>
+            <div className="mb-1 flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">TL;DR</span>
+              <SpeakButton text={data.summary} />
+            </div>
             <p className="text-[15px]">{data.summary}</p>
           </div>
           <Pill tint="bg-accent text-accent-foreground">Vibe: {data.vibe}</Pill>

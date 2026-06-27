@@ -9,6 +9,7 @@ import { ExpressTab } from "@/components/ExpressTab";
 import { PrepareTab } from "@/components/PrepareTab";
 import { Pill } from "@/components/ui";
 import { SiteHeader } from "@/components/SiteHeader";
+import { CrisisSupport } from "@/components/CrisisSupport";
 
 type TabKey = "decode" | "express" | "prepare";
 
@@ -106,6 +107,8 @@ export default function Dashboard() {
           Built for Track 03 · AI That Actually Helps People · Supporting the Akhil Autism Foundation
         </footer>
       </main>
+
+      <CrisisSupport />
     </>
   );
 }

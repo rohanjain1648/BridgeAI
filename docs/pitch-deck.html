@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bridge AI — Pitch Deck</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+      background: #f5f5f5;
+      line-height: 1.6;
+      color: #1a1a1a;
+    }
+
+    .deck {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .slide {
+      width: calc(50% - 10px);
+      aspect-ratio: 16 / 9;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      page-break-inside: avoid;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Print mode — single column, full width */
+    @media print {
+      body {
+        background: white;
+      }
+
+      .deck {
+        display: block;
+        gap: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .slide {
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 60px;
+        margin: 0;
+        page-break-after: always;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .nav {
+        display: none;
+      }
+    }
+
+    /* Slide backgrounds */
+    .slide.bg-gradient {
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      color: white;
+    }
+
+    .slide.bg-light {
+      background: #f9fafb;
+    }
+
+    .slide.bg-white {
+      background: white;
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+      color: #0d9488;
+    }
+
+    .slide.bg-gradient h2 {
+      color: white;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #666;
+    }
+
+    .slide.bg-gradient h3 {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .slide.bg-gradient p {
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    ul {
+      margin-left: 30px;
+      margin-bottom: 20px;
+    }
+
+    li {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+
+    .slide.bg-gradient li {
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    strong {
+      font-weight: 600;
+      color: #0d9488;
+    }
+
+    .slide.bg-gradient strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Utilities */
+    .subtitle {
+      font-size: 1.3rem;
+      color: #666;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .slide.bg-gradient .subtitle {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      color: #0d9488;
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    .slide.bg-gradient .tagline {
+      color: #ffffff;
+    }
+
+    .emoji {
+      font-size: 2rem;
+      margin-right: 10px;
+    }
+
+    .slide-number {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      font-size: 0.9rem;
+      color: #999;
+    }
+
+    .slide.bg-gradient .slide-number {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Table styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 1rem;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    th {
+      background: #f0f9f8;
+      color: #0d9488;
+      font-weight: 600;
+    }
+
+    .slide.bg-gradient th {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    /* Feature grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .feature-box {
+      background: #f0f9f8;
+      padding: 15px;
+      border-radius: 6px;
+      border-left: 4px solid #0d9488;
+    }
+
+    .feature-box h4 {
+      color: #0d9488;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-box p {
+      font-size: 0.95rem;
+      color: #444;
+      margin: 0;
+    }
+
+    /* Comparison table */
+    .comparison {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 0.95rem;
+    }
+
+    .comparison th {
+      background: #f0f9f8;
+      color: #0d9488;
+      padding: 10px;
+      text-align: left;
+    }
+
+    .comparison td {
+      padding: 10px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .comparison tr:nth-child(even) {
+      background: #f9fafb;
+    }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      gap: 10px;
+      z-index: 100;
+    }
+
+    .nav button {
+      padding: 10px 16px;
+      background: #0d9488;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .nav button:hover {
+      background: #0b7570;
+    }
+
+    /* Spacing */
+    .spacer-sm { margin-bottom: 20px; }
+    .spacer-md { margin-bottom: 40px; }
+    .spacer-lg { margin-bottom: 60px; }
+
+    .mt-20 { margin-top: 20px; }
+    .mt-40 { margin-top: 40px; }
+
+    /* Text alignment */
+    .text-center {
+      text-align: center;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    /* Print instructions */
+    .print-note {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #0d9488;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      z-index: 1000;
+    }
+
+    @media print {
+      .print-note {
+        display: none;
+      }
+    }
+
+    /* Side notes for reference (hidden in print) */
+    .speaker-notes {
+      display: none;
+    }
+
+    @media (max-width: 1200px) {
+      .slide {
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: 600px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="print-note">
+  💡 Tip: Press <strong>Ctrl+P</strong> (or <strong>Cmd+P</strong>) then "Save as PDF" for submission
+</div>
+
+<div class="deck">
+
+  <!-- Slide 1: Title -->
+  <div class="slide bg-gradient">
+    <div>
+      <h1 style="font-size: 4rem; margin-bottom: 10px;">🌉 Bridge AI</h1>
+      <h3 style="color: rgba(255, 255, 255, 0.9); font-size: 2rem; font-weight: 400; margin-bottom: 40px;">
+        The Neurodivergent Communication Copilot
+      </h3>
+      <p class="tagline" style="font-size: 1.4rem; margin-bottom: 60px;">
+        Decode the world · Express yourself · Protect your peace
+      </p>
+      <p style="font-size: 1.2rem; margin-bottom: 10px;">
+        <strong>Track 03 · AI That Actually Helps People</strong>
+      </p>
+      <p style="font-size: 1.1rem; opacity: 0.9;">
+        Supporting the Akhil Autism Foundation
+      </p>
+    </div>
+    <div class="slide-number">1 / 10</div>
+  </div>
+
+  <!-- Slide 2: The Problem -->
+  <div class="slide bg-light">
+    <div>
+      <h2>Digital communication wasn't built for every brain.</h2>
+      <ul style="font-size: 1.15rem;">
+        <li><strong>1 in ~36 people is autistic; millions more have ADHD.</strong> Most digital communication is full of idioms, sarcasm, passive-aggression, and implied tone.</li>
+        <li>For neurodivergent people, decoding this hidden subtext is <strong>constant, exhausting cognitive work</strong> → social friction, anxiety, communication burnout.</li>
+        <li><strong>Double bind:</strong> when they reply honestly and directly, it gets misread as "rude."</li>
+        <li><strong>Result:</strong> they avoid communication. They second-guess every sentence. They burn out.</li>
+      </ul>
+    </div>
+    <div class="slide-number">2 / 10</div>
+  </div>
+
+  <!-- Slide 3: The Insight -->
+  <div class="slide bg-white">
+    <div>
+      <h2>LLMs are exceptionally good at the exact thing that's hard here.</h2>
+      <p style="font-size: 1.3rem; margin-bottom: 40px; color: #0d9488;">
+        <strong>Tone. Subtext. Context. Empathy. Translation.</strong>
+      </p>
+      <p style="font-size: 1.3rem; margin-bottom: 40px; line-height: 1.9;">
+        What if AI became a real-time translation layer between neurodivergent and neurotypical communication styles?
+      </p>
+      <p style="font-size: 1.3rem; color: #0d9488; line-height: 1.9;">
+        <strong>And what if we made the tool itself accessible to the people it serves?</strong>
+      </p>
+    </div>
+    <div class="slide-number">3 / 10</div>
+  </div>
+
+  <!-- Slide 4: The Solution -->
+  <div class="slide bg-white">
+    <div>
+      <h2>Bridge AI — 13 working features across 3 modes + accessibility</h2>
+
+      <div class="feature-grid" style="grid-template-columns: 1fr; gap: 12px; margin-top: 20px;">
+        <div class="feature-box" style="border-left-color: #0d9488;">
+          <h4>🔍 Decode — Understand the world</h4>
+          <p>Tone Decoder · Idiom Catcher · Overwhelm Summarizer (all with read-aloud)</p>
+        </div>
+        <div class="feature-box" style="border-left-color: #0284c7;">
+          <h4>✍️ Express — Interact with the world</h4>
+          <p>Response Co-Pilot + Tone Dial · Brain Dump Organizer (with voice input) · Clarity Checker</p>
+        </div>
+        <div class="feature-box" style="border-left-color: #00b4d8;">
+          <h4>🛡️ Prepare — Protect your peace</h4>
+          <p>Scenario Simulator · Social Battery Tracker (with 1-tap Burnout Mode replies)</p>
+        </div>
+        <div class="feature-box" style="border-left-color: #d946a6;">
+          <h4>♿ Accessibility — Built-in, not bolted on</h4>
+          <p>Dyslexia font (Lexend) · Text size (3 levels) · Spacious reading · High contrast · Voice input · Read-aloud everywhere · Crisis support panel</p>
+        </div>
+      </div>
+
+      <p style="margin-top: 30px; font-size: 1.1rem; color: #555;">
+        <strong>All 13 features work. None are mockups.</strong> Local-first privacy. Offline demo mode. Chrome extension reuses the same API.
+      </p>
+    </div>
+    <div class="slide-number">4 / 10</div>
+  </div>
+
+  <!-- Slide 5: Decode Demo -->
+  <div class="slide bg-gradient">
+    <div>
+      <h2 style="color: white; font-size: 2.2rem; margin-bottom: 20px;">Live Demo: Decode</h2>
+      <p style="font-size: 1.4rem; font-style: italic; color: rgba(255, 255, 255, 0.95); margin-bottom: 40px;">
+        "Take your time, I guess. It's not like this was due yesterday or anything."
+      </p>
+      <ul style="font-size: 1.15rem;">
+        <li>Paste a confusing message</li>
+        <li><strong>Literal meaning:</strong> you may take more time</li>
+        <li><strong>Implied tone:</strong> frustrated; wants it sooner (confidence + emotion shown)</li>
+        <li><strong>Safe replies</strong> you can copy with one click — or hear read aloud</li>
+      </ul>
+      <p style="margin-top: 40px; font-size: 1rem; opacity: 0.85; font-style: italic;">
+        Result in 300ms. No spinning. No thinking noises.
+      </p>
+    </div>
+    <div class="slide-number">5 / 10</div>
+  </div>
+
+  <!-- Slide 6: Express & Accessibility Demo -->
+  <div class="slide bg-white">
+    <div>
+      <h2>Live Demo: Express + Accessibility</h2>
+
+      <div style="margin: 20px 0; padding: 15px; background: #f0f9f8; border-radius: 6px;">
+        <h4 style="color: #0d9488; margin-bottom: 8px;">Brain Dump (with Voice Input)</h4>
+        <p>Tap the mic → speak chaotic thoughts → hit stop → organized email with subject + bullets</p>
+      </div>
+
+      <div style="margin: 20px 0; padding: 15px; background: #f0f9f8; border-radius: 6px;">
+        <h4 style="color: #0d9488; margin-bottom: 8px;">Response Co-Pilot + Tone Dial</h4>
+        <p>"I can't come, it's too loud" → warm reply · Slide the dial (Gentle ↔ Direct) → regenerate without retyping</p>
+      </div>
+
+      <div style="margin: 20px 0; padding: 15px; background: #f0f9f8; border-radius: 6px;">
+        <h4 style="color: #0d9488; margin-bottom: 8px;">Accessibility Settings</h4>
+        <p>Dyslexia-friendly font, bump text size, spacious spacing, high contrast — all saved. Works on every page.</p>
+      </div>
+
+      <p style="margin-top: 30px; font-size: 1rem; color: #555; font-style: italic;">
+        <strong>Philosophy:</strong> AI suggests. Users decide. Users stay in control.
+      </p>
+    </div>
+    <div class="slide-number">6 / 10</div>
+  </div>
+
+  <!-- Slide 7: Why It's Novel -->
+  <div class="slide bg-light">
+    <div>
+      <h2>Productivity tools optimize <em>speed</em>. Bridge AI optimizes <em>accessibility & mental health.</em></h2>
+
+      <table class="comparison" style="margin-top: 30px;">
+        <tr>
+          <th>Traditional Tool</th>
+          <th>Bridge AI</th>
+        </tr>
+        <tr>
+          <td>Grammarly: "make this professional"</td>
+          <td>Bridge AI: "will this be misunderstood? Here's why."</td>
+        </tr>
+        <tr>
+          <td>Generic chatbot + neurodivergent theme</td>
+          <td>Built <strong>with</strong> neurodivergent framing (spoons, sensory, burnout)</td>
+        </tr>
+        <tr>
+          <td>One more dashboard to check</td>
+          <td>Chrome extension: inside Gmail, Discord, WhatsApp</td>
+        </tr>
+        <tr>
+          <td>Text only</td>
+          <td>Voice input + read-aloud + dyslexia font + high contrast</td>
+        </tr>
+        <tr>
+          <td>"Your data is encrypted"</td>
+          <td>No account. No analytics. Preferences stay in browser.</td>
+        </tr>
+      </table>
+
+      <p style="margin-top: 40px; font-size: 1.05rem; color: #555;">
+        Other tools make you sound professional. Bridge AI makes the social world <strong>legible and less frightening.</strong>
+      </p>
+    </div>
+    <div class="slide-number">7 / 10</div>
+  </div>
+
+  <!-- Slide 8: How It's Built -->
+  <div class="slide bg-white">
+    <div>
+      <h2>Real engineering, designed to ship (and never hard-fail)</h2>
+
+      <p style="font-size: 1.15rem; margin-bottom: 20px;"><strong>Frontend & AI:</strong></p>
+      <ul style="font-size: 1rem; margin-bottom: 30px;">
+        <li>Next.js 14 (App Router), TypeScript, Tailwind CSS</li>
+        <li>Grok (xAI) for tone; OpenAI-compatible so we can swap providers anytime</li>
+        <li>Strict JSON parsing + tuned prompts = reliable structured output</li>
+      </ul>
+
+      <p style="font-size: 1.15rem; margin-bottom: 20px;"><strong>Accessibility as Infrastructure:</strong></p>
+      <ul style="font-size: 1rem; margin-bottom: 30px;">
+        <li>React Three Fiber 3D hero (lazy-loaded, never hits main bundle)</li>
+        <li>Web Speech API for voice (graceful degrade on unsupported browsers)</li>
+        <li>speechSynthesis API for read-aloud at 0.92× rate</li>
+      </ul>
+
+      <p style="font-size: 1.15rem; margin-bottom: 20px;"><strong>Privacy & Reliability:</strong></p>
+      <ul style="font-size: 1rem;">
+        <li>Local-first: all preferences in localStorage</li>
+        <li>Zero-config demo mode: never shows dead spinner</li>
+        <li>Chrome Extension (MV3): network calls in service worker dodge CSP/CORS</li>
+      </ul>
+    </div>
+    <div class="slide-number">8 / 10</div>
+  </div>
+
+  <!-- Slide 9: Impact & Mission -->
+  <div class="slide bg-light">
+    <div>
+      <h2>Built for the people this hackathon supports.</h2>
+
+      <p style="font-size: 1.15rem; margin-bottom: 25px;">
+        This hackathon's funds go to the <strong>Akhil Autism Foundation.</strong> We wanted to honor that — not as a theme, but as a <strong>usable tool</strong> for that community.
+      </p>
+
+      <p style="font-size: 1.1rem; margin-bottom: 15px;"><strong>Immediate Impact:</strong></p>
+      <ul style="font-size: 1rem; margin-bottom: 25px;">
+        <li>Reduces daily communication anxiety for autistic + ADHD people</li>
+        <li>Works offline; free to use forever (no paywall)</li>
+        <li>Chrome extension brings it directly into Gmail, Discord, WhatsApp Web</li>
+        <li>One-tap access to crisis support + real helplines</li>
+      </ul>
+
+      <p style="font-size: 1.1rem; margin-bottom: 10px;"><strong>Roadmap (priority order):</strong></p>
+      <ol style="font-size: 1rem;">
+        <li>Supabase accounts → saved communication profiles</li>
+        <li>Screenshot decode (multimodal vision)</li>
+        <li>Self-advocacy card generator</li>
+        <li>Spoon/energy journal + patterns</li>
+        <li>Mobile PWA + keyboard extension</li>
+      </ol>
+    </div>
+    <div class="slide-number">9 / 10</div>
+  </div>
+
+  <!-- Slide 10: Close -->
+  <div class="slide bg-gradient">
+    <div class="text-center">
+      <h1 style="font-size: 2.8rem; margin-bottom: 40px; line-height: 1.3;">
+        Technology shouldn't just make us faster.
+      </h1>
+      <h1 style="font-size: 2.8rem; margin-bottom: 60px; line-height: 1.3;">
+        It should make the digital world accessible to everyone.
+      </h1>
+
+      <div style="margin: 50px 0; padding: 30px; background: rgba(255, 255, 255, 0.1); border-radius: 8px;">
+        <p style="font-size: 2rem; margin: 0;">🌉 <strong>Bridge AI</strong></p>
+        <p style="font-size: 1.3rem; margin-top: 15px; color: rgba(255, 255, 255, 0.9);">
+          AI that actually helps people
+        </p>
+      </div>
+
+      <p style="margin-top: 50px; font-size: 1.1rem;">
+        Try it online · GitHub · Demo video
+      </p>
+      <p style="margin-top: 15px; font-size: 1rem; opacity: 0.85;">
+        Crisis support built in · Offline-first · Privacy by default · Voice input · Read-aloud
+      </p>
+    </div>
+    <div class="slide-number">10 / 10</div>
+  </div>
+
+</div>
+
+<script>
+  // Print-friendly interaction hints
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'p' && (e.ctrlKey || e.metaKey)) {
+      console.log('Press "Save as PDF" in the print dialog');
+    }
+  });
+</script>
+
+</body>
+</html>

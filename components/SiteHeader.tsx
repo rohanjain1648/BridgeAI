@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { Brand } from "./Brand";
 import { ThemeToggle } from "./ThemeToggle";
+import { AccessibilityPanel } from "./AccessibilityPanel";
 
 /** Fixed translucent glass header used across pages. */
 export function SiteHeader({
@@ -32,6 +33,7 @@ export function SiteHeader({
               <ArrowLeft className="size-4" /> Home
             </Link>
           )}
+          <AccessibilityPanel />
           <ThemeToggle />
         </nav>
       </div>
